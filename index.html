@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mood Mirror 🪞 — Deteksi Mood & Game Ekspresi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-mode="mirror">
+  <div class="app">
+    <header>
+      <h1>🪞 Mood Mirror</h1>
+      <p class="subtitle">Klasifikasi ekspresi wajah real-time — dari cek mood sampai game seru bareng teman.</p>
+      <nav class="tabs">
+        <button class="tab active" data-target="mirror">🪞 Mode Cermin</button>
+        <button class="tab" data-target="game">🎮 Mode Game</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Panggung kamera (dipakai bersama kedua mode) -->
+      <section class="stage">
+        <div class="video-wrap">
+          <video id="video" autoplay muted playsinline></video>
+          <canvas id="overlay"></canvas>
+
+          <!-- Emoji besar mode cermin -->
+          <div id="bigEmoji" class="big-emoji">🙂</div>
+
+          <!-- Overlay target game -->
+          <div id="gameOverlay" class="game-overlay">
+            <div id="gameBig" class="game-big"></div>
+            <div id="gameHint" class="game-hint"></div>
+            <div class="timer-track"><div id="timerFill" class="timer-fill"></div></div>
+          </div>
+
+          <div id="status" class="status">Memuat model AI…</div>
+        </div>
+
+        <div class="controls" id="mirrorControls">
+          <button id="startBtn" class="btn primary" disabled>▶️ Nyalakan Kamera</button>
+          <button id="checkinBtn" class="btn" disabled>📝 Catat Mood Sekarang</button>
+        </div>
+      </section>
+
+      <!-- ===== Panel MODE CERMIN ===== -->
+      <aside class="panel panel-mirror">
+        <div class="mood-now">
+          <span class="mood-now-label">Mood terdeteksi:</span>
+          <span id="moodLabel" class="mood-now-value">—</span>
+        </div>
+
+        <div class="bars" id="bars"></div>
+
+        <div class="history">
+          <div class="history-head">
+            <h2>📅 Check-in Hari Ini</h2>
+            <button id="clearBtn" class="btn tiny ghost">Hapus</button>
+          </div>
+          <p id="summary" class="summary">Belum ada catatan mood hari ini.</p>
+          <ul id="historyList" class="history-list"></ul>
+        </div>
+      </aside>
+
+      <!-- ===== Panel MODE GAME ===== -->
+      <aside class="panel panel-game">
+        <div class="game-setup" id="gameSetup">
+          <h2>🎮 Mood Challenge</h2>
+          <p class="game-desc">Tirukan emoji yang muncul secepat mungkin! AI menilai ekspresimu.</p>
+
+          <div class="seg">
+            <span class="seg-label">Jumlah pemain:</span>
+            <div class="seg-btns">
+              <button class="seg-btn active" data-players="1">👤 1 Pemain</button>
+              <button class="seg-btn" data-players="2">👥 2 Pemain</button>
+            </div>
+          </div>
+
+          <div class="seg">
+            <span class="seg-label">Tingkat kesulitan:</span>
+            <div class="seg-btns">
+              <button class="diff-btn active" data-diff="easy">😀 Mudah <small>(4 emosi)</small></button>
+              <button class="diff-btn" data-diff="hard">🔥 Susah <small>(7 emosi)</small></button>
+            </div>
+          </div>
+          <p class="two-player-note" id="twoPlayerNote">Mode 2 pemain: duduk berdampingan, pastikan <b>kedua wajah</b> terlihat kamera. Kotak ungu = Pemain 1, kotak pink = Pemain 2.</p>
+
+          <button id="playBtn" class="btn primary" disabled>🚀 Mulai Game</button>
+          <p class="game-tip">💡 Tip: pakai ekspresi jelas — 😄 Senang, 😲 Kaget, 😡 Marah, 😐 Netral paling gampang terdeteksi.</p>
+        </div>
+
+        <div class="scoreboard" id="scoreboard" hidden>
+          <div class="round-info">
+            <span id="roundLabel">Ronde 1/5</span>
+          </div>
+          <div class="score-cards">
+            <div class="score-card p1" id="card-0">
+              <span class="score-name">Pemain 1</span>
+              <span class="score-value" id="score-0">0</span>
+              <span class="score-live" id="live-0"></span>
+            </div>
+            <div class="score-card p2" id="card-1" hidden>
+              <span class="score-name">Pemain 2</span>
+              <span class="score-value" id="score-1">0</span>
+              <span class="score-live" id="live-1"></span>
+            </div>
+          </div>
+          <div class="game-result" id="gameResult"></div>
+          <button id="restartBtn" class="btn" hidden>🔁 Main Lagi</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <p>Dibuat pakai <a href="https://github.com/justadudewhohacks/face-api.js" target="_blank" rel="noopener">face-api.js</a> — model berjalan 100% di browser, tidak ada foto yang dikirim ke server. 🔒</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
